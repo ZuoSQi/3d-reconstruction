@@ -1,0 +1,511 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ARTrackingWidget</class>
+ <widget class="QWidget" name="ARTrackingWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Implant Navigation</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget#ARTrackingWidget { background-color: #F7F8FA; }</string>
+  </property>
+  <layout class="QHBoxLayout" name="mainLayout" stretch="1,0">
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
+   <item>
+    <layout class="QVBoxLayout" name="leftLayout" stretch="1,0">
+     <property name="spacing">
+      <number>2</number>
+     </property>
+     <item>
+      <widget class="QWidget" name="main3DContainer" native="true">
+       <property name="styleSheet">
+        <string notr="true">background-color: white; border-right: 1px solid #E5E5E5; border-bottom: 1px solid #E5E5E5;</string>
+       </property>
+       <layout class="QGridLayout" name="gridLayout_Overlay">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <item row="0" column="0">
+         <widget class="QWidget" name="vtkContainer" native="true">
+          <property name="styleSheet">
+           <string notr="true">background-color: transparent;</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="0" alignment="Qt::AlignLeft|Qt::AlignBottom">
+         <widget class="QLabel" name="cameraLabel">
+          <property name="minimumSize">
+           <size>
+            <width>320</width>
+            <height>240</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>320</width>
+            <height>240</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">
+            border: 2px solid #007AFF; 
+            background-color: #000; 
+            color: #888;
+            border-radius: 4px;
+           </string>
+          </property>
+          <property name="text">
+           <string>Camera Feed</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QWidget" name="sliceContainer" native="true">
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>200</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>16777215</width>
+         <height>200</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">background-color: #000000;</string>
+       </property>
+       <layout class="QHBoxLayout" name="horizontalLayout_Slices">
+        <property name="spacing">
+         <number>1</number>
+        </property>
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="slicePlaceholder1">
+          <property name="text">
+           <string>Sagittal View</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">color: #555; border-right: 1px solid #333;</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="slicePlaceholder2">
+          <property name="text">
+           <string>Coronal View</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">color: #555; border-right: 1px solid #333;</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="slicePlaceholder3">
+          <property name="text">
+           <string>Axial View</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">color: #555;</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QWidget" name="rightPanel" native="true">
+     <property name="minimumSize">
+      <size>
+       <width>280</width>
+       <height>0</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>320</width>
+       <height>16777215</height>
+      </size>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: #FFFFFF; border-left: 1px solid #E0E0E0;</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout_Right">
+      <property name="spacing">
+       <number>15</number>
+      </property>
+      <property name="leftMargin">
+       <number>15</number>
+      </property>
+      <property name="topMargin">
+       <number>20</number>
+      </property>
+      <property name="rightMargin">
+       <number>15</number>
+      </property>
+      
+      <item>
+       <widget class="QGroupBox" name="distanceGroupBox">
+        <property name="title">
+         <string>Navigation Info</string>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_5">
+         <item>
+          <layout class="QHBoxLayout" name="horizontalLayout_Dist">
+           <item>
+            <widget class="QLabel" name="label_dist_title">
+             <property name="text">
+              <string>Distance:</string>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">color: #888;</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="distanceValueLabel">
+             <property name="text">
+              <string>-- mm</string>
+             </property>
+             <property name="alignment">
+              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">color: #007AFF; font-size: 18px; font-weight: bold;</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QLabel" name="distanceStatusLabel">
+           <property name="text">
+            <string>Status: Waiting...</string>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">color: #FFA500;</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+
+      <item>
+       <widget class="QGroupBox" name="layerGroupBox">
+        <property name="title">
+         <string>Visibility</string>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_Layers">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         
+         <item>
+          <widget class="QPushButton" name="btnToggleUpper">
+           <property name="text">
+            <string>  Upper Jaw</string>
+           </property>
+           <property name="icon">
+            <iconset resource="res.qrc">
+             <normaloff>:/resource/icon/surface.png</normaloff>:/resource/icon/surface.png</iconset>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="checked">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         
+         <item>
+          <widget class="QPushButton" name="btnToggleLower">
+           <property name="text">
+            <string>  Lower Jaw</string>
+           </property>
+           <property name="icon">
+            <iconset resource="res.qrc">
+             <normaloff>:/resource/icon/surface.png</normaloff>:/resource/icon/surface.png</iconset>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="checked">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         
+         <item>
+          <widget class="QPushButton" name="btnToggleCT">
+           <property name="text">
+            <string>  CT Data</string>
+           </property>
+           <property name="icon">
+            <iconset resource="res.qrc">
+             <normaloff>:/resource/icon/slice.png</normaloff>:/resource/icon/slice.png</iconset>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="checked">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         
+         <item>
+          <widget class="QPushButton" name="btnToggleCrown">
+           <property name="text">
+            <string>  Virtual Crown</string>
+           </property>
+           <property name="icon">
+            <iconset resource="res.qrc">
+             <normaloff>:/resource/icon/tooth.png</normaloff>:/resource/icon/tooth.png</iconset>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="checked">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+
+      <item>
+       <widget class="QGroupBox" name="groupBox">
+        <property name="title">
+         <string>Calibration</string>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_6">
+         <item>
+          <widget class="QPushButton" name="btnStartCalib">
+           <property name="text">
+            <string>Start Calibration</string>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QProgressBar" name="progressCalib">
+           <property name="value">
+            <number>0</number>
+           </property>
+           <property name="textVisible">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+
+      <item>
+       <widget class="QGroupBox" name="toolGroupBox">
+        <property name="title">
+         <string>Tracking Data</string>
+        </property>
+        <layout class="QFormLayout" name="formLayout">
+         <item row="0" column="0">
+          <widget class="QLabel" name="label_tx">
+           <property name="text">
+            <string>Tool X:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLabel" name="toolXLabel">
+           <property name="text">
+            <string>--</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="label_ty">
+           <property name="text">
+            <string>Tool Y:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLabel" name="toolYLabel">
+           <property name="text">
+            <string>--</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="label_tz">
+           <property name="text">
+            <string>Tool Z:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QLabel" name="toolZLabel">
+           <property name="text">
+            <string>--</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      
+      <item>
+       <widget class="QGroupBox" name="modelGroupBox">
+        <property name="visible">
+         <bool>false</bool>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_Hidden">
+         <item>
+          <widget class="QLabel" name="modelStatusLabel"/>
+         </item>
+         <item>
+          <widget class="QLabel" name="modelXLabel"/>
+         </item>
+         <item>
+          <widget class="QLabel" name="modelYLabel"/>
+         </item>
+         <item>
+          <widget class="QLabel" name="modelZLabel"/>
+         </item>
+         <item>
+          <widget class="QLabel" name="modelRxLabel"/>
+         </item>
+         <item>
+          <widget class="QLabel" name="modelRyLabel"/>
+         </item>
+         <item>
+          <widget class="QLabel" name="modelRzLabel"/>
+         </item>
+         <item>
+          <widget class="QLabel" name="toolStatusLabel"/>
+         </item>
+         <item>
+          <widget class="QLabel" name="toolRxLabel"/>
+         </item>
+         <item>
+          <widget class="QLabel" name="toolRyLabel"/>
+         </item>
+         <item>
+          <widget class="QLabel" name="toolRzLabel"/>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnViewReset"/>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnViewFront"/>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnViewTop"/>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnViewLeft"/>
+         </item>
+        </layout>
+       </widget>
+      </item>
+
+      <item>
+       <spacer name="verticalSpacer">
+        <property name="orientation">
+         <enum>Qt::Vertical</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>40</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      
+      <item>
+       <widget class="QPushButton" name="btnExport">
+        <property name="text">
+         <string>Export Report</string>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: #007AFF; color: white; height: 35px; border-radius: 17px; font-weight: bold;</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources>
+  <include location="res.qrc"/>
+ </resources>
+ <connections/>
+</ui>

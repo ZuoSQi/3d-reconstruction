@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ImageViewerWidget</class>
+ <widget class="QWidget" name="ImageViewerWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>549</width>
+    <height>568</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">/* 全局背景全黑，文字全白，无边框 */
+QWidget {
+    background-color: #000000;
+    color: #000000;
+    border: none;
+    font-family: &quot;Microsoft YaHei&quot;, &quot;Segoe UI&quot;, sans-serif;
+    font-size: 11px;
+}
+
+/* 专门针对 Label，背景透明，防止遮挡 */
+QLabel {
+    background-color: transparent; 
+    padding-left: 5px; /* 左边留点空隙 */
+}
+
+/* 滑动条轨道 - 极简细线 */
+QSlider::groove:horizontal {
+    border: 1px solid #333333;
+    height: 2px; /* 极细轨道 */
+    background: #333333;
+    margin: 0px;
+}
+
+/* 滑动条滑块 - 医疗蓝的小圆点 */
+QSlider::handle:horizontal {
+    background: #0099ff;
+    border: 2px solid #0099ff;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0; 
+    border-radius: 7px; /* 圆形 */
+}
+QSlider::handle:horizontal:hover {
+    background: #33b5ff; /* 鼠标放上去变亮 */
+}
+
+/* 最大化按钮 - 鼠标悬停才有背景 */
+QPushButton#btnMaximize {
+    background-color: transparent;
+    border: 1px solid #444;
+    border-radius: 3px;
+    color: #888;
+}
+QPushButton#btnMaximize:hover {
+    background-color: #333;
+    color: white;
+    border: 1px solid #666;
+}
+QPushButton#btnMaximize:checked {
+    background-color: #0099ff;
+    color: white;
+    border: none;
+}</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout_2">
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <item row="0" column="0">
+    <layout class="QVBoxLayout" name="verticalLayout"/>
+   </item>
+   <item row="1" column="0">
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <item>
+      <widget class="QLabel" name="lblSliceInfo">
+       <property name="minimumSize">
+        <size>
+         <width>80</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>Slice: -- / --</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QSlider" name="horizontalSlider">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
